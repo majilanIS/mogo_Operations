@@ -1,0 +1,26 @@
+// set up the mongosh terminal or use the direct the mongoDB 
+
+// 1. create the database 
+use taskManagementDB
+
+// 2. inserting operations
+// adding users
+db.users.insertMany([
+  { _id: 1, name: "Alice", email: "alice@example.com" },
+  { _id: 2, name: "Bob", email: "bob@example.com" }
+])
+
+// inserting tasks
+db.tasks.insertMany([
+  { title: "Finish project report", assignedTo: 1, status: "pending", tags: ["work", "urgent"] },
+  { title: "Update website", assignedTo: 2, status: "done", tags: ["website"] },
+  { title: "Prepare slides", assignedTo: 1, status: "pending", tags: ["presentation"] }
+])
+
+// 3. Query opearations
+db.users.find()
+db.tasks.find({ assignedTo: 1 })
+db.tasks.find({ status: "done" })
+db.tasks.find({}, { title: 1, _id: 0 })
+
+// 4. upadating opearation
